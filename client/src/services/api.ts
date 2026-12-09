@@ -187,10 +187,38 @@ export async function getCustomerOrderByIdApi(
 // F-04 Operator Order Queue & Acceptance API Clients
 // -------------------------------------------------------------
 
-export async function getOperatorOrdersApi(): Promise<{ orders: OrderResponse[] }> {
-  return requestJson<{ orders: OrderResponse[] }>('/operator/orders', {
-    method: 'GET',
-  });
+export interface OperatorOrderFilters {
+  status?: OrderStatus | '';
+  paymentStatus?: PaymentStatus | '';
+  q?: string;
+  from?: string;
+  to?: string;
+  minTotal?: number;
+  maxTotal?: number;
+}
+
+export async function getOperatorOrdersApi(
+  filters?: OperatorOrderFilters
+): Promise<{ orders: OrderResponse[] }> {
+  const search = new URLSearchParams();
+  if (filters?.status) search.set('status', filters.status);
+  if (filters?.paymentStatus) search.set('paymentStatus', filters.paymentStatus);
+  if (filters?.q && filters.q.trim()) search.set('q', filters.q.trim());
+  if (filters?.from) search.set('from', filters.from);
+  if (filters?.to) search.set('to', filters.to);
+  if (typeof filters?.minTotal === 'number' && !Number.isNaN(filters.minTotal)) {
+    search.set('minTotal', String(filters.minTotal));
+  }
+  if (typeof filters?.maxTotal === 'number' && !Number.isNaN(filters.maxTotal)) {
+    search.set('maxTotal', String(filters.maxTotal));
+  }
+  const qs = search.toString();
+  return requestJson<{ orders: OrderResponse[] }>(
+    `/operator/orders${qs ? `?${qs}` : ''}`,
+    {
+      method: 'GET',
+    }
+  );
 }
 
 export async function getOperatorOrderByIdApi(
