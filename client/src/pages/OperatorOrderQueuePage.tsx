@@ -42,12 +42,16 @@ function sortOperatorOrders(orders: OrderResponse[]): OrderResponse[] {
   });
 }
 
+const MAX_INT4 = 2_147_483_647;
+
 function parseThbToSatang(value: string): number | undefined {
   const trimmed = value.trim();
   if (!trimmed) return undefined;
   const parsed = Number(trimmed);
   if (!Number.isFinite(parsed) || parsed < 0) return Number.NaN;
-  return Math.round(parsed * 100);
+  const satang = Math.round(parsed * 100);
+  if (!Number.isSafeInteger(satang) || satang > MAX_INT4) return Number.NaN;
+  return satang;
 }
 
 export const OperatorOrderQueuePage: React.FC = () => {
@@ -121,7 +125,9 @@ export const OperatorOrderQueuePage: React.FC = () => {
       (minTotal !== undefined && Number.isNaN(minTotal)) ||
       (maxTotal !== undefined && Number.isNaN(maxTotal))
     ) {
-      setFilterError('Min and Max total must be non-negative THB amounts.');
+      setFilterError(
+        'Min and Max total must be valid THB amounts between 0 and 21,474,836.47.'
+      );
       return null;
     }
     if (
@@ -191,7 +197,12 @@ export const OperatorOrderQueuePage: React.FC = () => {
 
       setOrders((prev) =>
         sortOperatorOrders(
-          prev.map((order) => (order.id === orderId ? res.order : order))
+          prev
+            .map((order) => (order.id === orderId ? res.order : order))
+            .filter(
+              (order) =>
+                !appliedFilters.status || order.status === appliedFilters.status
+            )
         )
       );
     } catch (err: unknown) {
@@ -223,7 +234,9 @@ export const OperatorOrderQueuePage: React.FC = () => {
             Incoming Order Queue
           </h1>
           <p className="text-sm text-stone-600 mt-1">
-            Storewide incoming orders ({pendingCount} pending fulfillment)
+            {hasActiveFilters
+              ? `Storewide incoming orders (${orders.length} matching orders)`
+              : `Storewide incoming orders (${pendingCount} pending fulfillment)`}
           </p>
         </div>
         <button

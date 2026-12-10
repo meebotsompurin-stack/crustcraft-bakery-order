@@ -27,6 +27,7 @@ export interface OperatorOrdersFilterInput {
 
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const NON_NEG_INT_REGEX = /^\d+$/;
+const MAX_INT4 = 2_147_483_647;
 
 function parseCalendarDateQuery(
   value: unknown,
@@ -45,6 +46,9 @@ function parseCalendarDateQuery(
   }
 
   const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
   if (!ISO_DATE_REGEX.test(trimmed)) {
     details.push({
       field,
@@ -84,10 +88,10 @@ function parseSatangBoundQuery(
   }
 
   if (typeof value === 'number') {
-    if (!Number.isSafeInteger(value) || value < 0) {
+    if (!Number.isSafeInteger(value) || value < 0 || value > MAX_INT4) {
       details.push({
         field,
-        issue: `${field} must be a non-negative integer satang amount`,
+        issue: `${field} must be an integer satang amount between 0 and ${MAX_INT4}`,
       });
       return null;
     }
@@ -97,7 +101,7 @@ function parseSatangBoundQuery(
   if (typeof value !== 'string') {
     details.push({
       field,
-      issue: `${field} must be a non-negative integer satang amount`,
+      issue: `${field} must be an integer satang amount between 0 and ${MAX_INT4}`,
     });
     return null;
   }
@@ -110,16 +114,16 @@ function parseSatangBoundQuery(
   if (!NON_NEG_INT_REGEX.test(trimmed)) {
     details.push({
       field,
-      issue: `${field} must be a non-negative integer satang amount`,
+      issue: `${field} must be an integer satang amount between 0 and ${MAX_INT4}`,
     });
     return null;
   }
 
   const parsed = Number(trimmed);
-  if (!Number.isSafeInteger(parsed) || parsed < 0) {
+  if (!Number.isSafeInteger(parsed) || parsed < 0 || parsed > MAX_INT4) {
     details.push({
       field,
-      issue: `${field} must be a non-negative integer satang amount`,
+      issue: `${field} must be an integer satang amount between 0 and ${MAX_INT4}`,
     });
     return null;
   }
@@ -154,30 +158,36 @@ export async function listOperatorOrders(
   const details: Array<{ field: string; issue: string }> = [];
 
   let statusFilter: OrderStatus | null = null;
-  if (filters.status !== undefined && filters.status !== null && filters.status !== '') {
-    if (!isValidOrderStatus(filters.status)) {
+  const rawStatus =
+    typeof filters.status === 'string' ? filters.status.trim() : filters.status;
+  if (rawStatus !== undefined && rawStatus !== null && rawStatus !== '') {
+    if (!isValidOrderStatus(rawStatus)) {
       details.push({
         field: 'status',
         issue: 'Invalid order status filter value',
       });
     } else {
-      statusFilter = filters.status;
+      statusFilter = rawStatus;
     }
   }
 
   let paymentFilter: PaymentStatus | null = null;
+  const rawPaymentStatus =
+    typeof filters.paymentStatus === 'string'
+      ? filters.paymentStatus.trim()
+      : filters.paymentStatus;
   if (
-    filters.paymentStatus !== undefined &&
-    filters.paymentStatus !== null &&
-    filters.paymentStatus !== ''
+    rawPaymentStatus !== undefined &&
+    rawPaymentStatus !== null &&
+    rawPaymentStatus !== ''
   ) {
-    if (!isValidPaymentStatus(filters.paymentStatus)) {
+    if (!isValidPaymentStatus(rawPaymentStatus)) {
       details.push({
         field: 'paymentStatus',
         issue: 'Invalid paymentStatus filter value',
       });
     } else {
-      paymentFilter = filters.paymentStatus;
+      paymentFilter = rawPaymentStatus;
     }
   }
 

@@ -274,6 +274,48 @@ describe('F-09 Multi-Criteria Operator Order Search & Filtering API Tests (SRCH-
     const combinedIds = (combinedRes.body.orders as Array<{ id: string }>).map((o) => o.id);
     expect(combinedIds).toEqual([orderCompletedPaidId]);
 
+    // 2b. Boundary checks: minTotal=0, exact total equality (minTotal === maxTotal), and whitespace-only optional params
+    const zeroMinRes = await request(app)
+      .get('/api/operator/orders')
+      .query({ q: testRunId, minTotal: '0' })
+      .set('Authorization', `Bearer ${operatorToken}`);
+
+    expect(zeroMinRes.status).toBe(200);
+    expect((zeroMinRes.body.orders as Array<{ id: string }>).map((o) => o.id)).toEqual(
+      expect.arrayContaining([
+        orderReadyPaidId,
+        orderPendingUnpaidId,
+        orderCompletedPaidId,
+        orderCancelledFailedId,
+      ])
+    );
+
+    const exactTotalRes = await request(app)
+      .get('/api/operator/orders')
+      .query({ q: testRunId, minTotal: '25000', maxTotal: '25000' })
+      .set('Authorization', `Bearer ${operatorToken}`);
+
+    expect(exactTotalRes.status).toBe(200);
+    expect((exactTotalRes.body.orders as Array<{ id: string }>).map((o) => o.id)).toEqual([
+      orderReadyPaidId,
+    ]);
+
+    const whitespaceRes = await request(app)
+      .get('/api/operator/orders')
+      .query({
+        status: '   ',
+        paymentStatus: '  ',
+        from: '  ',
+        to: '  ',
+        minTotal: '  ',
+        maxTotal: '  ',
+        q: testRunId,
+      })
+      .set('Authorization', `Bearer ${operatorToken}`);
+
+    expect(whitespaceRes.status).toBe(200);
+    expect((whitespaceRes.body.orders as Array<{ id: string }>).length).toBe(4);
+
     // 3. Unfiltered query preserves operational status priority sorting
     const unfilteredRes = await request(app)
       .get('/api/operator/orders')
@@ -287,7 +329,7 @@ describe('F-09 Multi-Criteria Operator Order Search & Filtering API Tests (SRCH-
       expect(unfilteredStatuses[i]).toBeGreaterThanOrEqual(unfilteredStatuses[i - 1]);
     }
 
-    // 4. Strict 400 VALIDATION_ERROR checks
+    // 4. Strict 400 VALIDATION_ERROR checks (including INT4 overflow guard and non-empty error.details)
     const invalidCases = [
       { query: { status: 'SHIPPED' }, label: 'invalid status enum' },
       { query: { paymentStatus: 'REFUNDED' }, label: 'invalid paymentStatus enum' },
@@ -296,6 +338,8 @@ describe('F-09 Multi-Criteria Operator Order Search & Filtering API Tests (SRCH-
       { query: { from: '2026-12-10', to: '2026-12-01' }, label: 'from > to' },
       { query: { minTotal: '-100' }, label: 'negative minTotal' },
       { query: { maxTotal: '125.5' }, label: 'non-integer maxTotal' },
+      { query: { minTotal: '9999999999999' }, label: 'INT4 overflow minTotal' },
+      { query: { maxTotal: '9999999999999' }, label: 'INT4 overflow maxTotal' },
       { query: { minTotal: '50000', maxTotal: '10000' }, label: 'minTotal > maxTotal' },
     ];
 
@@ -308,6 +352,8 @@ describe('F-09 Multi-Criteria Operator Order Search & Filtering API Tests (SRCH-
       expect(errRes.status, `Expected 400 for ${invalidCase.label}`).toBe(400);
       expect(errRes.body.error).toBeDefined();
       expect(errRes.body.error.code).toBe('VALIDATION_ERROR');
+      expect(Array.isArray(errRes.body.error.details)).toBe(true);
+      expect(errRes.body.error.details.length).toBeGreaterThan(0);
     }
 
     // 5. RBAC enforcement preserved on filtered requests
