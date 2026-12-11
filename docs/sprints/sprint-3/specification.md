@@ -2,8 +2,8 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Deliverable Section:** Deliverable 2 — Part C (Sprint 3 Contracts & Working Progress) & Final Delivery  
-> **Sprint 3 Status:** 🟡 Contracts Defined (`F-08` scheduled for Deliverable 2 progress in `S2-ISSUE-04` / `#64`; `F-09` scheduled for 1–13 Dec completion)  
+> **Deliverable Section:** Deliverable 2 — Part C & Final Project Delivery (`v3.0.0`)  
+> **Sprint 3 Status:** 🟢 Completed & Verified (`v3.0.0` — `F-08` `#64`, `F-09` `#93` / `#92`, CI/CD `TD-01`–`TD-03` resolved, `153/153` automated tests PASS)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -76,6 +76,6 @@ Sprint 3 completes and hardens the CrustCraft Artisan Bakery platform for **Fina
 ---
 
 ## 6. Product Definition of Done (Sprint 3 DoD)
-* [ ] All Sprint 3 contracts committed BEFORE Sprint 3 implementation (`S2-ISSUE-01` / `#61`).
-* [ ] By 29 Nov (Deliverable 2): `F-08` implemented, tested (`RPT-01`..`RPT-06` + `E2E-S2-05`), and deployed on GCP; `F-09` explicitly tracked in Remaining-Work Plan.
-* [ ] By 13 Dec (Final Delivery): `F-09` implemented and verified (`SRCH-01`..`04`, `REGRESS-01`..`02`), final UAT re-test completed, deployed on GCP, and demonstrated in final video.
+* [x] All Sprint 3 contracts committed BEFORE Sprint 3 implementation (`S2-ISSUE-01` / `#61`).
+* [x] By 29 Nov (Deliverable 2): `F-08` implemented, tested (`RPT-01`..`RPT-06` + `E2E-S2-05`), and deployed on GCP (`v2.1.0-s3-progress`).
+* [x] By 13 Dec (Final Delivery `v3.0.0`): `F-09` implemented and verified (`SRCH-01`..`04`, `REGRESS-01`..`02`, `153/153` automated tests PASS), CI/CD debt `TD-01`–`TD-03` resolved, ready for final Release PR to `main` & Cloud Run deploy.

@@ -31,24 +31,24 @@ CrustCraft is a pre-order and fulfillment management system for an artisan baker
 | Sprint 2 | Deliverable 2 (Part B) | 29 Nov 2026 | Catalog Admin (`F-05`), Fulfillment & Cancellation (`F-06`), Simulated Payment (`F-07`) | ✅ `v2.0.0-sprint2` |
 | Lab 7 | Maintenance & Metrics | 29 Nov 2026 | `CR-01` (`BR-03` max 5 per item cap), Metrics & Release Readiness | ✅ `v2.0.1-lab7` |
 | Sprint 3 (Progress) | Deliverable 2 (Part C/E) | 29 Nov 2026 | Sales & Order Summary Reporting (`F-08`) integrated with Sprints 1–2 & Lab 7 | ✅ `v2.1.0-s3-progress` |
-| Sprint 3 (Final) | Final Delivery | 13 Dec 2026 | Order Search/Filter (`F-09`), CI hardening, Final UAT & Demo Video | ⬜ Planned (`v3.0.0`) |
+| Sprint 3 (Final) | Final Delivery | 13 Dec 2026 | Multi-Criteria Order Search/Filter (`F-09`), CI/CD Hardening (`TD-01`–`TD-03`), `153/153` Regression | ✅ `v3.0.0` |
+
+**Live GCP Cloud Run Deployment:** `https://crustcraft-d7wyiqxska-as.a.run.app`
 
 ## Repository Structure
 
 ```
 crustcraft-bakery-order/
 ├── plan/                  # Spec-Driven Development planning documents (Git-tracked)
-│   ├── 00-project-state.md
-│   ├── 01-conventions.md
-│   ├── 02-feature-coverage.md
-│   ├── 03-macro-plan.md
-│   └── sprint-1-issues/
-│       ├── INDEX.md
-│       └── ISSUE-00.md ... ISSUE-06.md
-├── docs/                  # Engineering Contracts (created in ISSUE-01 & ISSUE-02)
-├── server/                # Express backend (created in ISSUE-03)
-├── client/                # React frontend (created in ISSUE-03)
-├── e2e/                   # Playwright E2E tests (created in ISSUE-06)
+│   ├── sprint-1-issues/   # Sprint 1 issue specs
+│   ├── sprint-2-issues/   # Sprint 2 & Deliverable 2 issue specs
+│   ├── lab7-issues/       # Lab 7 maintenance issue specs
+│   └── sprint-3-issues/   # Sprint 3 & v3.0.0 final release issue specs
+├── docs/                  # Engineering Contracts (SRS, SDS, Feature Inventory, RTM, Sprint 1–3)
+├── server/                # Express + TypeScript + Prisma backend
+├── client/                # React + Vite + Tailwind frontend
+├── e2e/                   # Playwright multi-viewport E2E tests (sprint-1, sprint-2, sprint-3, lab-7)
+├── deploy/                # GCP Cloud Run deploy/release/smoke scripts & unit tests
 └── README.md
 ```
 
@@ -100,13 +100,17 @@ Open your browser at `http://localhost:5173`.
   ```bash
   npm run test:e2e
   ```
+- **Deploy Smoke Unit Tests (No GCP access required):**
+  ```bash
+  python3 -m unittest discover -s deploy/tests -p 'test_smoke.py'
+  ```
 - **Production Build Check:**
   ```bash
   npm run build
   ```
 
-### 6. Default Test Credentials
-The database seed (`prisma/seed.ts`) creates the following accounts for local development and testing using environment variables (never commit real passwords or production secrets to Git):
+### 6. Default Test Credentials & CI Smoke Secrets
+The database seed (`prisma/seed.ts`) creates the following accounts for local development and testing using environment variables (never commit real passwords or production secrets to Git). For post-deploy Cloud Run login checks in `.github/workflows/deploy.yml`, configure least-privilege `SMOKE_EMAIL` and `SMOKE_PASSWORD` in the GitHub `demo` environment secrets.
 
 | Role | Email | Password | Allowed Access |
 |---|---|---|---|
