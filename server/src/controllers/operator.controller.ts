@@ -6,12 +6,20 @@ import {
 } from '../services/operator.service';
 
 export async function getOrdersHandler(
-  _req: Request,
+  req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> {
   try {
-    const orders = await listOperatorOrders();
+    const orders = await listOperatorOrders({
+      status: req.query.status,
+      paymentStatus: req.query.paymentStatus,
+      q: req.query.q,
+      from: req.query.from,
+      to: req.query.to,
+      minTotal: req.query.minTotal,
+      maxTotal: req.query.maxTotal,
+    });
     res.status(200).json({ orders });
   } catch (error) {
     next(error);
