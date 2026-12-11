@@ -2,7 +2,7 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Document Version:** `2.1.0` (Deliverable 2 Integrated Candidate — `v2.1.0-s3-progress`)  
+> **Document Version:** `3.0.0` (Final Delivery Release Baseline — `v3.0.0`; post-merge Cloud Run deploy, independent UAT & demo video pending)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -22,8 +22,8 @@ The following master registry outlines all nine core capabilities spanning the c
 | **F-05** | Bakery Catalog Administration | Sprint 2 | Must Have | F-01, F-02 | Operator | ✅ Released (`v2.0.0-sprint2` — `S2-ISSUE-03` / `#63`) |
 | **F-06** | Order Fulfillment & Cancellation Lifecycle | Sprint 2 | Must Have | F-03, F-04 | Operator, Customer | ✅ Released (`v2.0.0-sprint2` — `S2-ISSUE-02` / `#62`) |
 | **F-07** | Simulated Payment Transitions | Sprint 2 | Should Have | F-03, F-04 | Customer, Operator | ✅ Released (`v2.0.0-sprint2` — `S2-ISSUE-02` / `#62`) |
-| **F-08** | Bakery Sales & Order Summary Reporting | Sprint 3 | Should Have | F-04, F-06 | Operator | ✅ Implemented & Verified (`v2.1.0-s3-progress` — `S2-ISSUE-04` / `#64`) |
-| **F-09** | Order Search, Filtering & Release Hardening | Sprint 3 | Could Have | F-03, F-04, F-06 | Operator, Customer | ⬜ Planned (Final Delivery — 13 Dec 2026) |
+| **F-08** | Bakery Sales & Order Summary Reporting | Sprint 3 | Should Have | F-04, F-06 | Operator | ✅ Released (`v2.1.0-s3-progress` — `S2-ISSUE-04` / `#64`) |
+| **F-09** | Order Search, Filtering & Release Hardening | Sprint 3 | Could Have | F-03, F-04, F-06 | Operator, Customer | ✅ Verified for `v3.0.0` (`#93`, `#92`; pending post-merge Cloud Run deploy, independent UAT & demo video) |
 
 ---
 
