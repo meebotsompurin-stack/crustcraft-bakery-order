@@ -31,7 +31,7 @@ CrustCraft is a pre-order and fulfillment management system for an artisan baker
 | Sprint 2 | Deliverable 2 (Part B) | 29 Nov 2026 | Catalog Admin (`F-05`), Fulfillment & Cancellation (`F-06`), Simulated Payment (`F-07`) | ✅ `v2.0.0-sprint2` |
 | Lab 7 | Maintenance & Metrics | 29 Nov 2026 | `CR-01` (`BR-03` max 5 per item cap), Metrics & Release Readiness | ✅ `v2.0.1-lab7` |
 | Sprint 3 (Progress) | Deliverable 2 (Part C/E) | 29 Nov 2026 | Sales & Order Summary Reporting (`F-08`) integrated with Sprints 1–2 & Lab 7 | ✅ `v2.1.0-s3-progress` |
-| Sprint 3 (Final) | Final Delivery | 13 Dec 2026 | Multi-Criteria Order Search/Filter (`F-09`), CI/CD Hardening (`TD-01` verified; `TD-02`/`TD-03` configured), `153/153` Regression | 🟡 `v3.0.0-rc` (`sprint-3-staging`; pending `main` Release PR & `v3.0.0` tag) |
+| Sprint 3 (Final) | Final Delivery | 13 Dec 2026 | Multi-Criteria Order Search/Filter (`F-09`), CI/CD Hardening (`TD-01` verified; `TD-02`/`TD-03` pending post-merge `Deploy demo`), `153/153` Regression | ✅ `v3.0.0` *(post-merge deploy, UAT & demo video pending)* |
 
 **Live GCP Cloud Run Deployment:** `https://crustcraft-d7wyiqxska-as.a.run.app`
 

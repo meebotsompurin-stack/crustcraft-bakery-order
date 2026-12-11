@@ -2,8 +2,8 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Deliverable Section:** Deliverable 2 — Part C & Final Project Delivery (`v3.0.0-rc`)  
-> **Sprint 3 Status:** 🟡 Verified Release Candidate (`v3.0.0-rc` on `sprint-3-staging` — `F-08` `RPT-01..06` **6/6 PASS**, `F-09` `SRCH-01..04` **4/4 PASS**, `REGRESS-01..02` **2/2 PASS**; **153/153** automated tests PASS; pending `main` Release PR, Cloud Run deploy, `v3.0.0` tag & independent UAT)  
+> **Deliverable Section:** Deliverable 2 — Part C & Final Project Delivery (`v3.0.0`)  
+> **Sprint 3 Status:** ✅ Release Baseline (`v3.0.0` — `F-08` `RPT-01..06` **6/6 PASS**, `F-09` `SRCH-01..04` **4/4 PASS**, `REGRESS-01..02` **2/2 PASS**; **153/153** automated tests PASS; pending `main` merge SHA, Cloud Run `Deploy demo` run ID, `v3.0.0` tag, independent UAT & demo video)  
 > **Total Sprint 3 Test IDs:** 12 (**12/12 PASS** on `sprint-3-staging` — `RPT` × 6, `SRCH` × 4, `REGRESS` × 2)
 
 ---
@@ -25,7 +25,7 @@
 
 ---
 
-### 1.2 F-09: Order Search, Filtering & Regression Hardening (`SRCH-01` to `SRCH-04`, `REGRESS-01` to `REGRESS-02` — `v3.0.0-rc`)
+### 1.2 F-09: Order Search, Filtering & Regression Hardening (`SRCH-01` to `SRCH-04`, `REGRESS-01` to `REGRESS-02` — `v3.0.0`)
 
 | Test ID | Type | AC Reference | Precondition / Input | Expected Result | Test File | Status |
 |---|---|---|---|---|---|:---:|
@@ -40,9 +40,9 @@
 
 ## 2. CI/CD Technical Debt Disposition (`TD-01`–`TD-04`)
 
-| Debt ID | Disposition (`v3.0.0-rc`) | Evidence |
+| Debt ID | Disposition (`v3.0.0`) | Evidence |
 |:---:|---|---|
 | **TD-01** | **Resolved & Verified** | Added `sprint-3-staging` PR trigger and `Run Client RTL Tests` (`npm run test --workspace=client`) step to `.github/workflows/ci-docker.yml`; verified green in CI Run `#48682763697`. |
 | **TD-02** | **Configured in `deploy.yml` — pending live `Deploy demo` verification on `main`** | Wired `SMOKE_EMAIL` / `SMOKE_PASSWORD` from GitHub `demo` environment secrets into `.github/workflows/deploy.yml` (`Smoke test public URL`) and documented in `docs/labs/lab-05/deployment.md` §4.2; live login check executes upon `main` merge. |
 | **TD-03** | **Configured in `deploy.yml` — pending live `Deploy demo` verification on `main` *(Major npm bumps deferred)*** | Pinned `google-github-actions/auth` (`7c6bc770...` `# v3`) and `google-github-actions/setup-gcloud` (`aa5489c8...` `# v3`) in `.github/workflows/deploy.yml`; live WIF/gcloud execution verified on `main` merge. Breaking major npm framework bumps (`vitest` `1→5`, `react`, `@testing-library/jest-dom` `6→8`, `autoprefixer`) intentionally deferred to protect `v3.0.0` stability. |
-| **TD-04** | **Resolved** | `F-08` integrated on `main` at `v2.1.0-s3-progress` (`b09204f`) and carried forward into `v3.0.0-rc`. |
+| **TD-04** | **Resolved** | `F-08` integrated on `main` at `v2.1.0-s3-progress` (`b09204f`) and carried forward into `v3.0.0`. |

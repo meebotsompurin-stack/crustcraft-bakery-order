@@ -2,7 +2,7 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Document Version:** `3.0.0-rc` (Final Delivery Release Candidate — updated for `F-08` Sales Reporting, `F-09` Multi-Criteria Search & `MAX_INT4` bounds, and `TD-01`–`TD-03` CI/CD hardening `ADR-07`)  
+> **Document Version:** `3.0.0` (Final Delivery Release Baseline — updated for `F-08` Sales Reporting, `F-09` Multi-Criteria Search & `MAX_INT4` bounds, and `TD-01`–`TD-03` CI/CD hardening `ADR-07`)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -14,7 +14,7 @@
 | `1.1.0` | 2026-11-24 | Lab 7 `CR-01` (`#74` / `LAB7-ISSUE-01`) | Updated Request Lifecycle (§3.1) and ER model annotation (§4.1) for pre-transaction `1 <= quantity <= 5` cap, duplicate `bakeryItemId` `400` rejection, `400`-before-`409` precedence, and added `ADR-06`. Zero Prisma schema/migration changes. |
 | `2.0.0` | 2026-11-24 | Sprint 2 Baseline (`v2.0.0-sprint2`, `#61`–`#63`) | Synced architecture diagrams, PostgreSQL 16 / Cloud Run `ADR-01`, and `Order.paymentStatus` (`F-07`). |
 | `2.0.1` | 2026-11-24 | Lab 7 Release Sync (`v2.0.1-lab7`, `#75`) | Integrated Lab 7 `CR-01` (`v1.1.0` / `ADR-06`) with Sprint 2 (`v2.0.0-sprint2`). |
-| `3.0.0-rc` | 2026-12-11 | Sprint 3 Release Candidate (`#93`, `#92`) | Added `ADR-07` documenting `F-09` multi-criteria query filtering with `MAX_INT4` (`0..2_147_483_647`) bounds, `TD-01` client RTL CI gate, and `TD-02` `SMOKE_EMAIL`/`SMOKE_PASSWORD` post-deploy smoke verification. |
+| `3.0.0` | 2026-12-11 | Final Delivery Release Baseline (`#93`, `#92`, `v3.0.0`) | Added `ADR-07` documenting `F-09` multi-criteria query filtering with `MAX_INT4` (`0..2_147_483_647`) bounds, `TD-01` client RTL CI gate, and `TD-02` `SMOKE_EMAIL`/`SMOKE_PASSWORD` post-deploy smoke verification. |
 
 ---
 
@@ -327,7 +327,7 @@ The idempotent seed script (`prisma/seed.ts`) initializes reproducible synthetic
 - **Consequences:** Protects daily artisan batch fairness with zero database migration risk to Cloud SQL PostgreSQL 16 and zero regression to existing order history or fulfillment workflows.
 
 ### ADR-07: Multi-Criteria Operator Queue Filtering (`F-09`) & Hardened CI/CD Smoke Verification (`TD-01`–`TD-03`)
-- **Status:** Accepted (`v3.0.0-rc` on `sprint-3-staging`, `#93` / `#92`)
+- **Status:** Accepted (`v3.0.0`, `#93` / `#92`)
 - **Context:** Operators need fast counter lookup across status, payment state, customer identity, date window, and satang total range without altering the PostgreSQL schema, while CI/CD required automated frontend RTL gating (`TD-01`) and authenticated post-deploy smoke login (`TD-02`).
 - **Decision:**
   1. **Validated Prisma Query Composition (`operator.service.ts`):** Compose optional `status`, `paymentStatus`, trimmed case-insensitive `q` (`id`, `customer.name`, `customer.email`), UTC `from`/`to`, and `minTotal`/`maxTotal` via logical `AND`. Enforce `MAX_INT4 = 2_147_483_647` satang upper bound on both server and `OperatorOrderQueuePage.tsx` (`21,474,836.47` THB) to prevent PostgreSQL `INT4` overflow `500` errors, returning `400 VALIDATION_ERROR` with non-empty `error.details`. Evict transitioned rows immediately when they no longer match `appliedFilters.status`.

@@ -4,7 +4,7 @@
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **Department:** Department of Computer Engineering, Faculty of Engineering, King Mongkut's University of Technology Thonburi (KMUTT)  
 > **Assigned Project Theme:** Theme 4 — E-Commerce or Ordering System  
-> **Document Version:** `3.0.0-rc` (Final Delivery Release Candidate — updated for `F-08` Sales Reporting, `F-09` Multi-Criteria Order Search with `MAX_INT4` bounds, Lab 7 `CR-01`, and `TD-01`–`TD-03` CI/CD hardening)  
+> **Document Version:** `3.0.0` (Final Delivery Release Baseline — updated for `F-08` Sales Reporting, `F-09` Multi-Criteria Order Search with `MAX_INT4` bounds, Lab 7 `CR-01`, and `TD-01`–`TD-03` CI/CD hardening)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -16,7 +16,7 @@
 | `1.1.0` | 2026-11-24 | Lab 7 `CR-01` (`#74` / `LAB7-ISSUE-01`) | Revised `BR-03` and `FR-03-01` to enforce per-item order quantity cap (`1 <= quantity <= 5`, `MAX_QUANTITY_PER_ITEM = 5`), duplicate `bakeryItemId` rejection (`400 VALIDATION_ERROR`), and `400`-before-`409` error precedence while preserving all existing invariants (`BR-01`, `BR-02`, `BR-03` atomicity, `BR-04`–`BR-07`, Lab 6 `#58`). Approved by TA Section 131 on 2026-11-24. |
 | `2.0.0` | 2026-11-24 | Sprint 2 Baseline (`v2.0.0-sprint2`, `#61`–`#63`) | Synced baseline for Lab 5 PostgreSQL 16 / Cloud Run, Lab 6 `#58` `pickupNote` 500-char validation, and Sprint 2/3 contracts (`F-05`–`F-09`). |
 | `2.0.1` | 2026-11-24 | Lab 7 Release Sync (`v2.0.1-lab7`, `#75`) | Integrated Lab 7 `CR-01` (`v1.1.0`) with Sprint 2 (`v2.0.0-sprint2`). |
-| `3.0.0-rc` | 2026-12-11 | Sprint 3 Release Candidate (`#93`, `#92`) | Synced `FR-09-01` multi-criteria search parameters & `MAX_INT4` (`0..2_147_483_647`) satang bounds, `FR-09-02` regression & CI/CD `TD-01`–`TD-03` (`SMOKE_EMAIL`/`SMOKE_PASSWORD` post-deploy check). |
+| `3.0.0` | 2026-12-11 | Final Delivery Release Baseline (`#93`, `#92`, `v3.0.0`) | Synced `FR-09-01` multi-criteria search parameters & `MAX_INT4` (`0..2_147_483_647`) satang bounds, `FR-09-02` regression & CI/CD `TD-01`–`TD-03` (`SMOKE_EMAIL`/`SMOKE_PASSWORD` post-deploy check). |
 
 ---
 
@@ -146,7 +146,7 @@ CrustCraft enforces six foundational business rules across all architectural lay
 ### 4.8 Sales & Order Summary Reporting (`F-08`, Sprint 3)
 * **FR-08-01:** The system shall provide aggregated reporting endpoints for operators summarizing daily/weekly revenue in Thai Baht, order count distribution by status, and top-selling bakery items.
 
-### 4.9 Order Search, Filtering & Hardening (`F-09`, Sprint 3 — `v3.0.0-rc`)
+### 4.9 Order Search, Filtering & Hardening (`F-09`, Sprint 3 — `v3.0.0`)
 * **FR-09-01:** The system shall provide logical-`AND` multi-parameter query filtering on `GET /api/operator/orders` (`status`, `paymentStatus`, trimmed case-insensitive `q` across order ID, customer name, and customer email, UTC `from`/`to` calendar dates, and 32-bit integer satang `minTotal`/`maxTotal` bounded to `0 <= value <= 2_147_483_647`), rejecting invalid enums, malformed/impossible dates, `INT4` overflow, or inverted bounds with `400 VALIDATION_ERROR` and non-empty `error.details`, while preserving default operational priority sorting when unfiltered.
 * **FR-09-02:** The system shall preserve all verified Sprint 1–3 & Lab 6/7 behaviors across automated backend, client RTL, deploy smoke unit, and multi-viewport Playwright E2E regression suites (`153/153` PASS on `sprint-3-staging`), enforce automated client RTL checks in CI (`TD-01`), and wire least-privilege `SMOKE_EMAIL`/`SMOKE_PASSWORD` secrets for authenticated Cloud Run post-deploy smoke checks (`TD-02`).
 
