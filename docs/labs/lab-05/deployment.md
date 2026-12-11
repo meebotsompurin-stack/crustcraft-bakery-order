@@ -189,6 +189,8 @@ To satisfy the Cloud Run container runtime contract and enable automated health/
 | `GCP_REGION` | Target GCP Region (`asia-southeast1`). | **No** | **GitHub Environment Variables** (`Settings > Environments > demo`) |
 | `WIF_PROVIDER` | Full Workload Identity Provider resource path (`projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/github-actions/providers/github-main`). | **No** | **GitHub Environment Variables** (`Settings > Environments > demo`) |
 | `WIF_SERVICE_ACCOUNT` | Deployer Service Account email (`crustcraft-deployer@cpe334-bobcat.iam.gserviceaccount.com`). | **No** | **GitHub Environment Variables** (`Settings > Environments > demo`) |
+| `SMOKE_EMAIL` | Least-privilege `CUSTOMER` account email used by `deploy/smoke_test.py` to verify authenticated `/api/auth/login`, `/api/auth/me`, `/api/catalog`, and `/api/auth/logout` after Cloud Run deployment (`TD-02`). Must **never** use an `OPERATOR` account or real personal credentials. | **Yes** | **GitHub Environment Secrets** (`Settings > Environments > demo`) |
+| `SMOKE_PASSWORD` | Password for the least-privilege `CUSTOMER` smoke account referenced by `SMOKE_EMAIL` (`TD-02`). Never committed to Git or printed in CI logs. | **Yes** | **GitHub Environment Secrets** (`Settings > Environments > demo`) |
 
 ---
 

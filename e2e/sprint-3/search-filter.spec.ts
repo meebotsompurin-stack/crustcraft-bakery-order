@@ -54,6 +54,7 @@ async function seedSearchScenarioViaApi(
   });
   expect(custLogin.ok()).toBe(true);
 
+  // Order 1: PENDING, UNPAID, ฿100.00 (10000 satang)
   const pendingOrderRes = await custContext.post('/api/customer/orders', {
     data: {
       items: [{ bakeryItemId: item.id, quantity: 1 }],
@@ -63,10 +64,11 @@ async function seedSearchScenarioViaApi(
   expect(pendingOrderRes.status()).toBe(201);
   const { order: pendingOrder } = await pendingOrderRes.json();
 
+  // Order 2: READY_FOR_PICKUP, PAID, ฿200.00 (20000 satang)
   const readyOrderRes = await custContext.post('/api/customer/orders', {
     data: {
       items: [{ bakeryItemId: item.id, quantity: 2 }],
-      pickupNote: 'SRCH-04 ready order for status+keyword filter check',
+      pickupNote: 'SRCH-04 ready order for status+payment+total filter check',
     },
   });
   expect(readyOrderRes.status()).toBe(201);
@@ -78,6 +80,10 @@ async function seedSearchScenarioViaApi(
     });
     expect(stepRes.status()).toBe(200);
   }
+  const payRes = await opContext.patch(`/api/operator/orders/${readyOrder.id}/payment`, {
+    data: { paymentStatus: 'PAID' },
+  });
+  expect(payRes.status()).toBe(200);
 
   await custContext.dispose();
   await opContext.dispose();
@@ -90,12 +96,13 @@ async function seedSearchScenarioViaApi(
 }
 
 test.describe('F-09 Operator Order Search & Multi-Criteria Filtering E2E (SRCH-04)', () => {
-  test('SRCH-04: Operator filters queue by status & keyword, resets empty state, sees evicted row on status update, and passes NFR-04 overflow check', async ({
+  test('SRCH-04: Operator filters queue by status, payment, total bounds & keyword, clears/resets filters, sees evicted row on status update, and passes NFR-04 overflow check', async ({
     page,
+    baseURL,
   }, testInfo) => {
     const viewport = testInfo.project.name.toLowerCase();
     const { uniqueTag, pendingOrderId, readyOrderId } =
-      await seedSearchScenarioViaApi(viewport);
+      await seedSearchScenarioViaApi(viewport, baseURL);
 
     // 1. Operator logs in and lands on /operator/orders
     await loginAs(page, ADMIN_EMAIL, ADMIN_PASSWORD, '/operator/orders');
@@ -110,16 +117,27 @@ test.describe('F-09 Operator Order Search & Multi-Criteria Filtering E2E (SRCH-0
       )
     ).toBe(true);
 
-    // 2. Filter by Status (READY_FOR_PICKUP) + keyword q
+    // 2. Filter by keyword q + Status (READY_FOR_PICKUP) + Payment Status (PAID) + Min/Max THB Total (150..250)
     await page.fill('[data-testid="orders-filter-q"]', uniqueTag.toUpperCase());
     await page.selectOption('[data-testid="orders-filter-status"]', 'READY_FOR_PICKUP');
+    await page.selectOption('[data-testid="orders-filter-payment"]', 'PAID');
+    await page.fill('[data-testid="orders-filter-min-total"]', '150');
+    await page.fill('[data-testid="orders-filter-max-total"]', '250');
     await page.click('[data-testid="orders-filter-apply"]');
 
     await expect(page.locator(`[data-order-id="${readyOrderId}"]`)).toBeVisible();
     await expect(page.locator(`[data-order-id="${pendingOrderId}"]`)).toHaveCount(0);
     await expect(page.locator('text=(1 matching orders)')).toBeVisible();
 
-    // 3. Empty filtered state + click "Reset Filters"
+    // 3. Toolbar "Clear Filters" button restores both orders and clears inputs
+    await page.click('[data-testid="orders-filter-clear"]');
+    await expect(page.locator('[data-testid="orders-filter-q"]')).toHaveValue('');
+    await expect(page.locator('[data-testid="orders-filter-payment"]')).toHaveValue('');
+    await expect(page.locator('[data-testid="orders-filter-min-total"]')).toHaveValue('');
+    await expect(page.locator(`[data-order-id="${pendingOrderId}"]`)).toBeVisible();
+    await expect(page.locator(`[data-order-id="${readyOrderId}"]`)).toBeVisible();
+
+    // 4. Empty filtered state + click "Reset Filters"
     await page.fill('[data-testid="orders-filter-q"]', 'nonexistent-order-xyz-999999');
     await page.click('[data-testid="orders-filter-apply"]');
 
@@ -132,7 +150,7 @@ test.describe('F-09 Operator Order Search & Multi-Criteria Filtering E2E (SRCH-0
     await expect(page.locator(`[data-order-id="${pendingOrderId}"]`)).toBeVisible();
     await expect(page.locator(`[data-order-id="${readyOrderId}"]`)).toBeVisible();
 
-    // 4. Status transition eviction check: filter by PENDING + uniqueTag, accept order -> immediately evicted
+    // 5. Status transition eviction check: filter by PENDING + uniqueTag, accept order -> immediately evicted
     await page.fill('[data-testid="orders-filter-q"]', uniqueTag);
     await page.selectOption('[data-testid="orders-filter-status"]', 'PENDING');
     await page.click('[data-testid="orders-filter-apply"]');

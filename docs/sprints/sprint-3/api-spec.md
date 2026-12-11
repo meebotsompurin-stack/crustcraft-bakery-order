@@ -2,8 +2,8 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Deliverable Section:** Deliverable 2 — Part C & Final Project Delivery (`v3.0.0`)  
-> **Sprint 3 Status:** 🟢 Verified & Released (`v3.0.0` — `F-08` `#64`, `F-09` `#93` / PR `#94`)
+> **Deliverable Section:** Deliverable 2 — Part C & Final Project Delivery (`v3.0.0-rc`)  
+> **Sprint 3 Status:** 🟡 Verified Release Candidate (`v3.0.0-rc` on `sprint-3-staging` — `F-08` `#64`, `F-09` `#93` / PR `#94`; pending `main` Release PR, Cloud Run deploy, `v3.0.0` tag & independent UAT)
 
 ---
 
@@ -61,7 +61,7 @@ Returns aggregated bakery sales and operational metrics, optionally bounded by a
 
 ---
 
-## 2. F-09: Multi-Criteria Order Search & Filtering *(Implemented & Verified in `v3.0.0` — `#93` / PR `#94`)*
+## 2. F-09: Multi-Criteria Order Search & Filtering *(Verified Release Candidate `v3.0.0-rc` on `sprint-3-staging` — `#93` / PR `#94`)*
 
 ### 2.1 `GET /api/operator/orders` *(Extended Query Parameters)*
 Extends the existing shared operator queue endpoint with optional filter query parameters (all filters compose via logical `AND`; omitting or sending whitespace-only optional params preserves existing Sprint 1/2 behavior):

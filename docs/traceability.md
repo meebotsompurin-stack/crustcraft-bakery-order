@@ -2,7 +2,7 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Document Version:** `3.0.0` (Final Delivery Integrated Release — `v3.0.0`: Sprints 1–3 `F-01`–`F-09` + Labs 5–7 `#58`, `CR-01` + CI/CD `TD-01`–`TD-04`)  
+> **Document Version:** `3.0.0-rc` (Final Delivery Release Candidate on `sprint-3-staging`: Sprints 1–3 `F-01`–`F-09` + Labs 5–7 `#58`, `CR-01` + `TD-01` verified & `TD-02`/`TD-03` configured; pending `main` Release PR, Cloud Run deploy, `v3.0.0` tag & independent UAT)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -15,7 +15,7 @@
 | `1.1.1` | 2026-11-24 | Lab 7 Release (`#75` / `#76`, `v2.0.1-lab7`) | Synced final verified release tag `v2.0.1-lab7` (annotated tag `933488a` → `main` commit `b80a0d0`, Cloud Run revision `crustcraft-00012-4dq`, `137/137` automated tests passing). |
 | `2.0.0` | 2026-11-24 | Sprint 2 & `F-08` (`#65` / `S2-ISSUE-05`, PR `#79`) | Mapped verified Sprint 2 (`F-05`–`F-07`, `v2.0.0-sprint2`) and Sprint 3 progress (`F-08` Sales Reporting, `RPT-01..06`, `E2E-S2-05`) with explicit `🟢 PASS` / `⬜ Planned` statuses. |
 | `2.1.0` | 2026-11-25 | Deliverable 2 Integrated Candidate (`v2.1.0-s3-progress`) | Unified Sprint 1, Lab 5–7 (`#58`, `CR-01`), Sprint 2 (`F-05`–`F-07`), and Sprint 3 progress (`F-08`) into one integrated Requirements Traceability Matrix; `F-09` explicitly retained as `⬜ Planned` for Final Delivery (13 Dec 2026). |
-| `3.0.0` | 2026-12-11 | Final Delivery Release (`#93` / `#92`, `v3.0.0`) | Completed `F-09` (`FR-09-01` `SRCH-01..04`, `FR-09-02` `REGRESS-01..02`), closed CI/CD debt `TD-01`–`TD-04`, and verified **153/153** automated tests (`95` backend + `2` client RTL + `5` deploy smoke unit + `51` Playwright E2E across 3 viewports). |
+| `3.0.0-rc` | 2026-12-11 | Final Delivery Release Candidate (`#93` / `#92`, `sprint-3-staging`) | Implemented & verified `F-09` (`FR-09-01` `SRCH-01..04`, `FR-09-02` `REGRESS-01..02`, **153/153** automated tests PASS), verified `TD-01` (CI Run `#48682763697`), configured `TD-02`/`TD-03` in `deploy.yml` (pending live `Deploy demo` on `main`), and prepared `v3.0.0` Release PR. |
 
 ---
 
@@ -29,7 +29,7 @@ This document establishes bi-directional requirements traceability for the Crust
 - **API / DB:** Full HTTP request-response and PostgreSQL 16 persistence tests via Supertest + Vitest (`server/src/__tests__/sprint-{1,2,3}/*.api.test.ts`, `server/src/__tests__/lab-7/*.api.test.ts`).
 - **E2E:** Multi-viewport browser user journeys (Desktop `1280px`, Tablet `768px`, Mobile `375px`) via Playwright (`e2e/sprint-{1,2,3}/*.spec.ts`, `e2e/lab-7/*.spec.ts`).
 - **Architectural / Config:** Static code analysis, container lifecycle validation, and GCP Cloud Run post-deploy checks (`deploy/tests/*`, `deploy/smoke_test.py`).
-- **Status:** `🟢 PASS` Verified (All 21 FRs, 7 BRs, and 6 NFRs verified in `v3.0.0`).
+- **Status:** `🟢 PASS` Verified on `sprint-3-staging` (`v3.0.0-rc`; pending `main` Release PR, Cloud Run deploy, `v3.0.0` tag & independent UAT).
 
 ---
 
@@ -64,8 +64,8 @@ This document establishes bi-directional requirements traceability for the Crust
 | **FR-07-01** | Persistent `Order.paymentStatus` (`UNPAID`, `PAID`, `FAILED`) + `@@index([paymentStatus])` | `F-07` | Sprint 2 | `prisma/schema.prisma` (`20261123153646_add_order_payment_status`) · `PaymentStatusBadge.tsx` | `AC-S2-DB-01`, `AC-S2-F07-01` | `PAY-01` (`sprint-2/payment.api.test.ts`) | 🟢 PASS |
 | **FR-07-02** | Simulated customer payment (`SUCCESS`/`FAIL`) & operator counter settlement | `F-07` | Sprint 2 | `POST /api/customer/orders/:id/pay`, `PATCH /api/operator/orders/:id/payment` · `SimulatedPaymentCard.tsx` | `AC-S2-F07-02`..`05` | `PAY-02`..`PAY-07` (`sprint-2/payment.api.test.ts`), `E2E-S2-04` (`e2e/sprint-2/payment.spec.ts`) | 🟢 PASS |
 | **FR-08-01** | Operator sales summary: `COMPLETED`-only integer satang revenue, status/payment breakdown, top-selling items, date filters | `F-08` | Sprint 3 (Deliv. 2) | `GET /api/operator/reports/summary` · `OperatorReportsPage.tsx` (`/operator/reports`) | `AC-S3-F08-01`..`07` | `RPT-01`, `RPT-02` (`unit/reporting.test.ts`); `RPT-03`..`06` (`sprint-3/reporting.api.test.ts`); `E2E-S2-05` (`e2e/sprint-2/reporting.spec.ts`) | 🟢 PASS |
-| **FR-09-01** | Multi-criteria order search & filtering (`status`, `paymentStatus`, `q`, `from`/`to`, `minTotal`/`maxTotal` with `INT4` bounds) | `F-09` | Sprint 3 (`v3.0.0`) | `GET /api/operator/orders?...` · `OperatorOrderQueuePage.tsx` filter bar | `AC-S3-F09-01`..`04` | `SRCH-01`..`03` (`sprint-3/search.api.test.ts`), `SRCH-04` (`e2e/sprint-3/search-filter.spec.ts`) | 🟢 PASS |
-| **FR-09-02** | Final release regression hardening across Sprints 1–3 & Lab 7 (`CR-01`) + CI/CD debt closure (`TD-01`–`TD-03`) | `F-09` | Sprint 3 (`v3.0.0`) | Full system regression + `.github/workflows/{ci-docker,deploy}.yml` | `AC-S3-F09-05` | `REGRESS-01` (`95/95` backend + `2/2` RTL + `5/5` smoke unit), `REGRESS-02` (`51/51` Playwright E2E) | 🟢 PASS |
+| **FR-09-01** | Multi-criteria order search & filtering (`status`, `paymentStatus`, `q`, `from`/`to`, `minTotal`/`maxTotal` with `INT4` bounds) | `F-09` | Sprint 3 (`v3.0.0-rc`) | `GET /api/operator/orders?...` · `OperatorOrderQueuePage.tsx` filter bar | `AC-S3-F09-01`..`04` | `SRCH-01`..`03` (`sprint-3/search.api.test.ts`), `SRCH-04` (`e2e/sprint-3/search-filter.spec.ts`) | 🟢 PASS |
+| **FR-09-02** | Final release regression hardening across Sprints 1–3 & Lab 7 (`CR-01`) + CI/CD hardening (`TD-01` verified; `TD-02`/`TD-03` configured) | `F-09` | Sprint 3 (`v3.0.0-rc`) | Full system regression + `.github/workflows/{ci-docker,deploy}.yml` | `AC-S3-F09-05` | `REGRESS-01` (`95/95` backend + `2/2` RTL + `5/5` smoke unit), `REGRESS-02` (`51/51` Playwright E2E) | 🟢 PASS |
 | **BR-01** | Authoritative server-side pricing & revenue calculation in integer satang | `F-03`, `F-05`, `F-08` | Sprint 1–3 | `orders.service.ts`, `catalogAdmin.service.ts`, `reporting.service.ts` | `AC-04-08`, `AC-S3-F08-01` | `ORD-02`, `ADM-05`, `RPT-01` (`unit/orderCalculation.test.ts`, `unit/reporting.test.ts`) | 🟢 PASS |
 | **BR-02** | Historical `OrderItem.unitPriceAtOrder` snapshot unaffected by catalog edits | `F-03`, `F-05`, `F-08` | Sprint 1–3 | `orders.service.ts`, `catalogAdmin.service.ts`, `reporting.service.ts` | `AC-03-02`, `AC-S2-F05-06` | `ORD-03`, `ADM-07`, `RPT-02` (`sprint-2/admin.api.test.ts`, `unit/reporting.test.ts`) | 🟢 PASS |
 | **BR-03** | Per-item quantity cap (`1 <= quantity <= 5`), duplicate `bakeryItemId` `400` guard, `400`-before-`409` precedence, stock validation & transactional atomicity (deduct & restore via `prisma.$transaction`) *(revised v1.1.0 / `CR-01`)* | `F-03`, `F-06` | Sprint 1–2 / Lab 7 | `orders.service.ts`, `operator.service.ts`, `BakeryItemCard.tsx`, `OrderPage.tsx` | `AC-03-03`, `AC-S2-F06-02`, `AC-CR01-01`..`06` | `ORD-04`, `ORD-05`, `ORD-08` *(updated L429)*, `FUL-03`, `FUL-04`, `FUL-06`, `CR01-01..06`, `CR01-UI-01..02`, `E2E-CR01-01` | 🟢 PASS |
@@ -98,10 +98,11 @@ This document establishes bi-directional requirements traceability for the Crust
 ## 3. Bi-Directional Coverage Verification Summary
 
 - **Total Requirements Mapped:** 21 Functional Requirements (`FR-01-01`..`FR-09-02`), 7 Business Rules (`BR-01`..`BR-07`, with `BR-03` revised in v1.1.0 for Lab 7 `CR-01`), 6 Non-Functional Requirements (`NFR-01`..`NFR-06`).
-- **Verified Passing (Final Delivery `v3.0.0` — 9/9 Features Complete, 153/153 Automated Tests PASS):**
+- **Verified Passing (Final Delivery Release Candidate `v3.0.0-rc` on `sprint-3-staging` — 9/9 Features Implemented & Verified, 153/153 Automated Tests PASS):**
   - **Sprint 1 + Lab 6 (`#58`):** 100% PASS (`F-01`–`F-04`, 56 backend tests + `E2E-01`..`09` across 3 viewports).
   - **Sprint 2 (`v2.0.0-sprint2`):** 100% PASS (`F-05` `ADM-01..08`, `F-06` `FUL-01..08`, `F-07` `PAY-01..07`, `E2E-S2-01`..`04`, `E2E-S2-06`).
   - **Lab 7 Maintenance (`v2.0.1-lab7` — `CR-01`):** 100% PASS (`AC-CR01-01`..`06` → `CR01-01..06`, `CR01-UI-01..02`, `E2E-CR01-01`, plus intended `ORD-08` update).
-  - **Sprint 3 Complete (`v3.0.0` — `F-08` & `F-09`):** 100% PASS (`RPT-01..06`, `E2E-S2-05`, `SRCH-01..03`, `SRCH-04`, `REGRESS-01` [`95/95` backend + `2/2` client RTL + `5/5` deploy smoke unit], `REGRESS-02` [`51/51` Playwright E2E across Desktop/Tablet/Mobile]).
-  - **CI/CD Technical Debt (`TD-01`–`TD-04`):** Resolved (`TD-01` client RTL gate in `ci-docker.yml`, `TD-02` `SMOKE_EMAIL`/`SMOKE_PASSWORD` wired in `deploy.yml`, `TD-03` safe `google-github-actions@v3` upgrades applied & breaking major npm framework bumps intentionally deferred, `TD-04` `F-08` merged on `main`).
-- **Orphan / Unmapped / Incomplete Requirements:** `0`.
+  - **Sprint 3 Release Candidate (`v3.0.0-rc` — `F-08` & `F-09`):** 100% PASS on `sprint-3-staging` (`RPT-01..06`, `E2E-S2-05`, `SRCH-01..03`, `SRCH-04`, `REGRESS-01` [`95/95` backend + `2/2` client RTL + `5/5` deploy smoke unit], `REGRESS-02` [`51/51` Playwright E2E across Desktop/Tablet/Mobile]).
+  - **CI/CD Technical Debt (`TD-01`–`TD-04`):** `TD-01` resolved & verified (CI Run `#48682763697`); `TD-04` resolved at `v2.1.0-s3-progress`; `TD-02` (`SMOKE_EMAIL`/`SMOKE_PASSWORD`) & `TD-03` (SHA-pinned `google-github-actions@v3`) configured in `deploy.yml` — pending live `Deploy demo` verification on `main` (breaking major npm framework bumps intentionally deferred).
+- **Pending Final Release Gates:** Release PR `sprint-3-staging` → `main`, GCP Cloud Run deploy + live `TD-02` smoke verification, annotated `v3.0.0` tag, independent UAT re-test, and joint demo video (`<= 4 min`).
+- **Orphan / Unmapped Requirements:** `0`.
