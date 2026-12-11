@@ -2,7 +2,7 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Document Version:** `2.1.0` (Deliverable 2 Integrated Candidate — `v2.1.0-s3-progress`)  
+> **Document Version:** `3.0.0-rc` (Final Delivery Release Candidate on `sprint-3-staging` — pending `main` Release PR, Cloud Run deploy, `v3.0.0` tag & independent UAT)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -21,7 +21,7 @@ CrustCraft development progresses across three core engineering sprints aligned 
 | Group Lab 6 | Lab 6: Cross-Team UAT & Defect Management | 22 Nov 2026 | 100 pts (5%) | `F-01` to `F-04` (Tested) | Formal cross-team user acceptance testing, defect reporting (`#58` `pickupNote <= 500`), triage, and regression-safe fix verification | ✅ Verified (`c876686`) |
 | **Sprint 2** | **Project Deliverable 2** | **29 Nov 2026** | **70 pts (7%)** | **`F-05`, `F-06`, `F-07` (+ `F-08` progress)** | **Core Expansion Increment & Sprint 3 Progress:** Bakery catalog admin (`F-05`), fulfillment & cancellation (`F-06`), simulated payment (`F-07`), and sales reporting (`F-08`) | ✅ Released (`v2.0.0-sprint2` / `v2.1.0-s3-progress`) |
 | Group Lab 7 | Lab 7: Maintenance, Metrics & Release Readiness | 29 Nov 2026 | 100 pts (5%) | **`CR-01` (`BR-03` / `FR-03-01` Max 5 cap on `F-03`)** | Formal change impact analysis, TDD RED→GREEN maintenance implementation (`1 <= quantity <= 5`), 5 objective metrics, release readiness & Lab 7 PDF | ✅ Released (`v2.0.1-lab7`, PR `#84`) |
-| **Sprint 3** | **Final Project Delivery** | **13 Dec 2026** | **100 pts (10%)** | **`F-08` (Done), `F-09` (Planned)** | **Complete Verified Release:** Sales analytics reporting (`F-08` verified at `v2.1.0-s3-progress`), order filtering/search (`F-09` planned), CI hardening, final report PDF, and 10-min demo video | 🟡 In Progress (`F-08` ✅, `F-09` ⬜ Planned for `v3.0.0`) |
+| **Sprint 3** | **Final Project Delivery** | **13 Dec 2026** | **100 pts (10%)** | **`F-08`, `F-09` (`9/9` verified on staging) + `TD-01`–`TD-03`** | **Verified Release Candidate (`v3.0.0-rc`):** Sales analytics reporting (`F-08`), multi-criteria order search/filtering (`F-09`), `TD-01` verified & `TD-02`/`TD-03` configured in `deploy.yml`, `153/153` automated regression; pending `main` Release PR, Cloud Run deploy, `v3.0.0` tag, independent UAT & joint demo video (`<= 4 min`) | 🟡 Verified RC (`v3.0.0-rc` on `sprint-3-staging`) |
 
 ---
 

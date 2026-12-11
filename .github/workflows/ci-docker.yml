@@ -67,6 +67,9 @@ jobs:
           npm run seed
           npm test
 
+      - name: Run Client RTL Tests
+        run: npm run test --workspace=client
+
       - name: Build Frontend
         working-directory: ./client
         run: |

@@ -2,7 +2,7 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Document Version:** `2.0.1` (Sprint 2 Baseline Sync + Lab 7 `CR-01` Maintenance Revision — updated for Lab 5 PostgreSQL 16 / Cloud Run / WIF CI/CD, Sprint 2 `Order.paymentStatus`, and Lab 7 `CR-01` `ADR-06`)  
+> **Document Version:** `3.0.0-rc` (Final Delivery Release Candidate — updated for `F-08` Sales Reporting, `F-09` Multi-Criteria Search & `MAX_INT4` bounds, and `TD-01`–`TD-03` CI/CD hardening `ADR-07`)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -14,6 +14,7 @@
 | `1.1.0` | 2026-11-24 | Lab 7 `CR-01` (`#74` / `LAB7-ISSUE-01`) | Updated Request Lifecycle (§3.1) and ER model annotation (§4.1) for pre-transaction `1 <= quantity <= 5` cap, duplicate `bakeryItemId` `400` rejection, `400`-before-`409` precedence, and added `ADR-06`. Zero Prisma schema/migration changes. |
 | `2.0.0` | 2026-11-24 | Sprint 2 Baseline (`v2.0.0-sprint2`, `#61`–`#63`) | Synced architecture diagrams, PostgreSQL 16 / Cloud Run `ADR-01`, and `Order.paymentStatus` (`F-07`). |
 | `2.0.1` | 2026-11-24 | Lab 7 Release Sync (`v2.0.1-lab7`, `#75`) | Integrated Lab 7 `CR-01` (`v1.1.0` / `ADR-06`) with Sprint 2 (`v2.0.0-sprint2`). |
+| `3.0.0-rc` | 2026-12-11 | Sprint 3 Release Candidate (`#93`, `#92`) | Added `ADR-07` documenting `F-09` multi-criteria query filtering with `MAX_INT4` (`0..2_147_483_647`) bounds, `TD-01` client RTL CI gate, and `TD-02` `SMOKE_EMAIL`/`SMOKE_PASSWORD` post-deploy smoke verification. |
 
 ---
 
@@ -324,3 +325,11 @@ The idempotent seed script (`prisma/seed.ts`) initializes reproducible synthetic
   3. **Client-Side Alignment:** `BakeryItemCard` caps `+` at `Math.min(item.stockQuantity, 5)` with a `"Max 5 per item"` notice, and `OrderPage` clamps `handleQuantityChange` to `[0, Math.min(stockQuantity, 5)]`.
   4. **Zero Schema Migration & Historical Immutability:** No changes to `prisma/schema.prisma` or `prisma/migrations/`. Existing historical `OrderItem` records remain immutable and readable. All baseline invariants (`BR-01`, `BR-02`, `BR-03` atomicity, `BR-04`–`BR-07`, Lab 6 `#58`) remain intact.
 - **Consequences:** Protects daily artisan batch fairness with zero database migration risk to Cloud SQL PostgreSQL 16 and zero regression to existing order history or fulfillment workflows.
+
+### ADR-07: Multi-Criteria Operator Queue Filtering (`F-09`) & Hardened CI/CD Smoke Verification (`TD-01`–`TD-03`)
+- **Status:** Accepted (`v3.0.0-rc` on `sprint-3-staging`, `#93` / `#92`)
+- **Context:** Operators need fast counter lookup across status, payment state, customer identity, date window, and satang total range without altering the PostgreSQL schema, while CI/CD required automated frontend RTL gating (`TD-01`) and authenticated post-deploy smoke login (`TD-02`).
+- **Decision:**
+  1. **Validated Prisma Query Composition (`operator.service.ts`):** Compose optional `status`, `paymentStatus`, trimmed case-insensitive `q` (`id`, `customer.name`, `customer.email`), UTC `from`/`to`, and `minTotal`/`maxTotal` via logical `AND`. Enforce `MAX_INT4 = 2_147_483_647` satang upper bound on both server and `OperatorOrderQueuePage.tsx` (`21,474,836.47` THB) to prevent PostgreSQL `INT4` overflow `500` errors, returning `400 VALIDATION_ERROR` with non-empty `error.details`. Evict transitioned rows immediately when they no longer match `appliedFilters.status`.
+  2. **CI/CD Hardening (`ci-docker.yml`, `deploy.yml`):** Gate PRs on `npm run test --workspace=client` (`TD-01`), pin `google-github-actions/auth` and `setup-gcloud` to immutable 40-char `v3` commit SHAs (`TD-03`), and inject least-privilege `CUSTOMER` `SMOKE_EMAIL`/`SMOKE_PASSWORD` GitHub Environment Secrets (`demo`) into `deploy/smoke_test.py` (`TD-02`) without committing or printing credentials.
+- **Consequences:** Zero schema changes, full protection against malformed/overflow filter queries, and automated end-to-end CI/CD coverage across backend, frontend RTL, and post-deploy authenticated Cloud Run smoke checks.

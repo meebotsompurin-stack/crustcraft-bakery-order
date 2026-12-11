@@ -2,8 +2,8 @@
 
 > **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)  
 > **System:** CrustCraft Artisan Bakery Pre-Order & Fulfillment System  
-> **Deliverable Section:** Deliverable 2 — Part C (Sprint 3 Contracts & Working Progress) & Final Delivery  
-> **Sprint 3 Status:** 🟡 Contracts Defined (`F-08` scheduled for Deliverable 2 progress in `S2-ISSUE-04` / `#64`; `F-09` scheduled for 1–13 Dec completion)  
+> **Deliverable Section:** Deliverable 2 — Part C & Final Project Delivery (`v3.0.0-rc`)  
+> **Sprint 3 Status:** 🟡 Verified Release Candidate (`v3.0.0-rc` — implemented & verified on `sprint-3-staging`: `F-08` `#64`, `F-09` `#93` / `#92`, `TD-01` verified via CI Run `#48682763697`, `TD-02`/`TD-03` configured in `deploy.yml` pending live `Deploy demo` on `main`, `153/153` automated tests PASS; pending `main` Release PR, Cloud Run deploy, `v3.0.0` tag & independent UAT)  
 > **Authors & Co-Developers:**
 > - Purin Mebotsom (Student ID: `67070507214`, GitHub: [`@meebotsompurin-stack`](https://github.com/meebotsompurin-stack), Role: `Co-Developer`)
 > - Saksorn Buranatananun (Student ID: `67070507208`, GitHub: [`@poom2548`](https://github.com/poom2548), Role: `Co-Developer`)
@@ -76,6 +76,15 @@ Sprint 3 completes and hardens the CrustCraft Artisan Bakery platform for **Fina
 ---
 
 ## 6. Product Definition of Done (Sprint 3 DoD)
-* [ ] All Sprint 3 contracts committed BEFORE Sprint 3 implementation (`S2-ISSUE-01` / `#61`).
-* [ ] By 29 Nov (Deliverable 2): `F-08` implemented, tested (`RPT-01`..`RPT-06` + `E2E-S2-05`), and deployed on GCP; `F-09` explicitly tracked in Remaining-Work Plan.
-* [ ] By 13 Dec (Final Delivery): `F-09` implemented and verified (`SRCH-01`..`04`, `REGRESS-01`..`02`), final UAT re-test completed, deployed on GCP, and demonstrated in final video.
+
+### Completed on `sprint-3-staging` (`v3.0.0-rc`)
+* [x] All Sprint 3 contracts committed BEFORE Sprint 3 implementation (`S2-ISSUE-01` / `#61`).
+* [x] By 29 Nov (Deliverable 2): `F-08` implemented, tested (`RPT-01`..`RPT-06` + `E2E-S2-05`), and deployed on GCP (`v2.1.0-s3-progress`).
+* [x] `F-09` implemented and verified on `sprint-3-staging` (`SRCH-01`..`04`, `REGRESS-01`..`02`, `153/153` automated tests PASS, `0` failed, `0` skipped).
+* [x] `TD-01` client RTL CI gate active and verified in `.github/workflows/ci-docker.yml` (CI Run `#48682763697`); `TD-02` (`SMOKE_EMAIL`/`SMOKE_PASSWORD`) and `TD-03` (SHA-pinned `google-github-actions@v3`) configured in `.github/workflows/deploy.yml`.
+
+### Remaining Final Delivery Gates (Pending `main` Merge & Release by 13 Dec 2026)
+* [ ] Reviewed Release PR `sprint-3-staging` → `main` merged and annotated tag **`v3.0.0`** created on `main`.
+* [ ] GCP Cloud Run deployment (`Deploy demo`) succeeds on `main` (`https://crustcraft-d7wyiqxska-as.a.run.app`) with live `TD-02` authenticated smoke login PASS (`PASS login and authenticated /api/auth/me`) and durable PostgreSQL persistence verified.
+* [ ] Independent UAT re-test completed against deployed `v3.0.0` (recording tester, expected/actual results, and version).
+* [ ] Joint final demonstration video (`<= 4 minutes`, both students presenting together) recorded and published via unlisted YouTube link for Final Delivery PDF Part E.
